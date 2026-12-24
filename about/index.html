@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v5.18.2"><title>关于 · LY blog</title><meta name="description" content="关于 躍 与 LY blog。"><meta name="author" content="躍"><link rel="canonical" href="https://ly-cd.github.io/about/"><link rel="icon" href="/img/favicon.ico"><link rel="alternate" type="application/rss+xml" title="LY blog" href="/rss.xml"><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:url" content="https://ly-cd.github.io/about/"><meta property="og:title" content="关于 · LY blog"><meta property="og:description" content="关于 躍 与 LY blog。"><meta property="og:image" content="https://ly-cd.github.io/img/avatar.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><!-- Zero-FOUC Theme Initialization --><script>
+      (function () {
+        function getTheme() {
+          const saved = localStorage.getItem('ly-theme');
+          if (saved === 'dark' || saved === 'light') return saved;
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        function applyTheme(doc = document) {
+          const theme = getTheme();
+          doc.documentElement.classList.toggle('dark', theme === 'dark');
+          doc.documentElement.style.colorScheme = theme;
+        }
+        applyTheme();
+        document.addEventListener('astro:before-swap', (e) => {
+          applyTheme(e.newDocument);
+        });
+      })();
+    </script><link rel="stylesheet" href="/_astro/index.BKzRRXgW.css"></head> <body class="flex min-h-dvh flex-col antialiased selection:bg-blue-500/15"> <!-- Subtle top ambient glow --> <div aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-64 overflow-hidden"> <div class="mx-auto h-full max-w-4xl bg-gradient-to-b from-blue-500/[0.06] via-sky-500/[0.02] to-transparent blur-3xl dark:from-blue-400/[0.09] dark:via-sky-400/[0.03]"></div> </div> <header class="sticky top-0 z-40 w-full border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/80 backdrop-blur-md transition-colors"> <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6"> <!-- Brand --> <a href="/" class="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--text-primary)]" aria-label="LY blog"> <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] font-mono text-xs font-bold tracking-tighter shadow-xs transition-all group-hover:border-[var(--border-strong)] group-hover:scale-[1.03]"> LY. </span> <span class="hidden sm:inline-block font-semibold tracking-tight">LY blog</span> <span class="hidden md:inline-flex items-center gap-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-600 dark:text-emerald-400"> <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+v2
+</span> </a> <!-- Desktop Nav --> <nav aria-label="主导航" class="hidden md:flex items-center gap-1"> <a href="/" class="rounded-lg px-3 py-1.5 text-sm font-medium transition-all text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"> 首页 </a><a href="/posts" class="rounded-lg px-3 py-1.5 text-sm font-medium transition-all text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"> 文章 </a><a href="/archives" class="rounded-lg px-3 py-1.5 text-sm font-medium transition-all text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"> 归档 </a><a href="/projects" class="rounded-lg px-3 py-1.5 text-sm font-medium transition-all text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"> 项目 </a><a href="/friends" class="rounded-lg px-3 py-1.5 text-sm font-medium transition-all text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"> 友链 </a><a href="/about" class="rounded-lg px-3 py-1.5 text-sm font-medium transition-all bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs ring-1 ring-[var(--border-subtle)]"> 关于 </a> </nav> <!-- Right Controls --> <div class="flex items-center gap-1.5"> <!-- Cmd+K Search Trigger --> <button type="button" data-open-search class="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-xs text-[var(--text-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer" aria-label="搜索文章或指令"> <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <circle cx="11" cy="11" r="8"></circle> <path d="m21 21-4.3-4.3"></path> </svg> <span class="hidden sm:inline">搜索</span> <kbd class="hidden sm:inline-flex items-center rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+⌘K
+</kbd> </button> <!-- RSS Link --> <a href="/rss.xml" class="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]" aria-label="RSS 订阅" title="RSS 订阅"> <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M4 11a9 9 0 0 1 9 9"></path> <path d="M4 4a16 16 0 0 1 16 16"></path> <circle cx="5" cy="19" r="1"></circle> </svg> </a> <!-- Theme Toggle --> <button type="button" data-theme-toggle class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer" aria-label="切换深浅主题" title="切换深浅主题"> <!-- Sun (visible in dark mode) --> <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="4"></circle> <path d="M12 2v2"></path> <path d="M12 20v2"></path> <path d="m4.93 4.93 1.41 1.41"></path> <path d="m17.66 17.66 1.41 1.41"></path> <path d="M2 12h2"></path> <path d="M20 12h2"></path> <path d="m6.34 17.66-1.41 1.41"></path> <path d="m19.07 4.93-1.41 1.41"></path> </svg> <!-- Moon (visible in light mode) --> <svg class="block h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path> </svg> </button> <!-- Mobile Menu Toggle --> <button type="button" data-mobile-menu-toggle class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] md:hidden cursor-pointer" aria-label="打开菜单" aria-expanded="false"> <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <line x1="4" x2="20" y1="8" y2="8"></line> <line x1="4" x2="20" y1="16" y2="16"></line> </svg> </button> </div> </div> <!-- Mobile Nav Drawer --> <div data-mobile-menu class="hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-4 py-3 backdrop-blur-md md:hidden"> <nav class="grid grid-cols-2 gap-1.5"> <a href="/" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"> <span>首页</span> <span class="font-mono text-[10px] uppercase opacity-60">Home</span> </a><a href="/posts" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"> <span>文章</span> <span class="font-mono text-[10px] uppercase opacity-60">Posts</span> </a><a href="/archives" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"> <span>归档</span> <span class="font-mono text-[10px] uppercase opacity-60">Archives</span> </a><a href="/projects" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"> <span>项目</span> <span class="font-mono text-[10px] uppercase opacity-60">Projects</span> </a><a href="/friends" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"> <span>友链</span> <span class="font-mono text-[10px] uppercase opacity-60">Friends</span> </a><a href="/about" class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors bg-[var(--accent-soft)] text-[var(--accent)]"> <span>关于</span> <span class="font-mono text-[10px] uppercase opacity-60">About</span> </a> </nav> </div> </header> <script>
+  (function () {
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      const next = isDark ? 'dark' : 'light';
+      localStorage.setItem('ly-theme', next);
+      document.documentElement.style.colorScheme = next;
+      window.dispatchEvent(new CustomEvent('ly:theme-change', { detail: next }));
+    }
+
+    window.__lyToggleTheme = toggleTheme;
+
+    function bindHeader() {
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', toggleTheme);
+      });
+
+      const mobileBtn = document.querySelector('[data-mobile-menu-toggle]');
+      const mobileMenu = document.querySelector('[data-mobile-menu]');
+      if (mobileBtn && mobileMenu && !mobileBtn.dataset.bound) {
+        mobileBtn.dataset.bound = '1';
+        mobileBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+    }
+
+    bindHeader();
+    document.addEventListener('astro:page-load', bindHeader);
+  })();
+</script> <main class="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-20 sm:px-6 sm:pt-10">  <section class="grid grid-cols-1 gap-4 md:grid-cols-12 animate-fade-up"> <!-- Profile Card --> <div class="bento-card md:col-span-8 p-6 sm:p-8"> <div class="flex flex-col gap-5 sm:flex-row sm:items-center"> <img src="/img/avatar.jpg" alt="躍" width="88" height="88" class="h-20 w-20 sm:h-[88px] sm:w-[88px] rounded-2xl object-cover ring-1 ring-[var(--border-strong)]"> <div> <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+About Me · @ly-cd </div> <h1 class="mt-1 text-3xl font-bold tracking-tight text-[var(--text-primary)]"> 躍 </h1> <p class="mt-1.5 text-sm font-medium text-[var(--accent)]"> 人生难道还有什么事，会比寻找答案更令人感到振奋？ </p> </div> </div> <div class="mt-6 space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]"> <p>
+你好，欢迎来到 <strong class="text-[var(--text-primary)]">LY blog</strong>。这是我在互联网上的一块自留地，用来安放技术探索、踩坑总结、工具实验以及偶尔闪现的灵感。
+</p> <p>
+最早在 2024 年春天用 Hexo + GitHub Pages 搭起了第一版博客；如今用 Astro 与 Tailwind CSS 将它彻底重写，希望让阅读更纯粹、让写作更顺手，也在保持极简与高效的同时，留住那些喜欢的诗意与细节。
+</p> </div> <div class="mt-6 flex flex-wrap gap-2.5"> <a href="https://github.com/ly-cd" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-[var(--text-primary)] px-4 py-2 text-xs font-medium text-[var(--bg-surface)] transition-opacity hover:opacity-90">
+GitHub ↗
+</a> <a href="/posts" class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/60 px-4 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]">
+浏览文章
+</a> <a href="/rss.xml" class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 font-mono text-xs text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]">
+RSS Feed
+</a> </div> </div> <!-- Now Card --> <div class="bento-card md:col-span-4 flex flex-col justify-between p-6"> <div> <div class="flex items-center justify-between font-mono text-xs text-[var(--text-muted)]"> <span>NOW · 近期在做</span> <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span> </div> <ul class="mt-4 space-y-3"> <li class="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]"> <span class="mt-0.5 font-mono text-xs text-[var(--accent)]">01</span> <span class="leading-relaxed">重构个人博客为 Astro 极简 Bento 架构</span> </li><li class="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]"> <span class="mt-0.5 font-mono text-xs text-[var(--accent)]">02</span> <span class="leading-relaxed">持续学习系统工程、AI 应用与前端设计细节</span> </li><li class="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]"> <span class="mt-0.5 font-mono text-xs text-[var(--accent)]">03</span> <span class="leading-relaxed">保持每周阅读与写作输入输出</span> </li> </ul> </div> <div class="mt-6 border-t border-[var(--border-subtle)] pt-3.5 font-mono text-[11px] text-[var(--text-muted)] flex justify-between"> <span>已累计运行</span> <span class="text-[var(--text-primary)] tabular-nums">993 天</span> </div> </div> <!-- Motto Collection Card --> <div class="bento-card md:col-span-5 p-6"> <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+Favorite Lines · 喜欢的句子
+</div> <div class="mt-4 space-y-4"> <blockquote class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/45 p-4"> <p class="font-serif text-[15px] leading-relaxed text-[var(--text-primary)]">
+「醉后不知天在水，满船清梦压星河。」
+</p> <footer class="mt-1.5 font-mono text-[11px] text-[var(--text-muted)]">
+— 唐温如 · 题龙阳县青草湖 </footer> </blockquote><blockquote class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/45 p-4"> <p class="font-serif text-[15px] leading-relaxed text-[var(--text-primary)]">
+「烟花许诺夜空，洒落繁星一片。」
+</p> <footer class="mt-1.5 font-mono text-[11px] text-[var(--text-muted)]">
+— 摘录 </footer> </blockquote><blockquote class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/45 p-4"> <p class="font-serif text-[15px] leading-relaxed text-[var(--text-primary)]">
+「人生难道还有什么事，会比寻找答案更令人感到振奋？」
+</p> <footer class="mt-1.5 font-mono text-[11px] text-[var(--text-muted)]">
+— Site Epigraph </footer> </blockquote> </div> </div> <!-- Site Evolution Timeline --> <div class="bento-card md:col-span-7 p-6"> <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+Changelog · 建站历程
+</div> <ol class="mt-5 space-y-5 border-l border-[var(--border-subtle)] pl-5"> <li class="relative"> <span class="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-[var(--bg-surface)] bg-[var(--accent)]"></span> <div class="font-mono text-xs text-[var(--text-muted)] tabular-nums">2026.12</div> <h3 class="mt-1 font-semibold text-sm text-[var(--text-primary)]">Astro 现代极简极客 Bento 重构</h3> <p class="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">告别厚重的旧模板，使用 Astro + Tailwind CSS 全新打造轻盈、高对比、专注代码与文字阅读体验的个人空间。</p> </li><li class="relative"> <span class="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-[var(--bg-surface)] bg-[var(--border-strong)]"></span> <div class="font-mono text-xs text-[var(--text-muted)] tabular-nums">2024.04</div> <h3 class="mt-1 font-semibold text-sm text-[var(--text-primary)]">启用 Butterfly 主题与友链页面</h3> <p class="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">完善了站点配置与首批小伙伴友链，留下最初的星海与诗句印记。</p> </li><li class="relative"> <span class="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-[var(--bg-surface)] bg-[var(--border-strong)]"></span> <div class="font-mono text-xs text-[var(--text-muted)] tabular-nums">2024.03</div> <h3 class="mt-1 font-semibold text-sm text-[var(--text-primary)]">第一行博客代码上线</h3> <p class="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">借助 GitHub Pages 与 Hexo 搭建起 ly-cd.github.io，迈出个人独立博客的第一步。</p> </li> </ol> </div> <!-- Tech Stack Full Width --> <div class="bento-card md:col-span-12 p-6"> <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+Toolkit · 常用技术栈与工具
+</div> <div class="mt-4 flex flex-wrap gap-2"> <span class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"> <span class="font-mono text-[10px] text-[var(--text-muted)]">Lang</span> <span>TypeScript</span> </span><span class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"> <span class="font-mono text-[10px] text-[var(--text-muted)]">Lang</span> <span>Python</span> </span><span class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"> <span class="font-mono text-[10px] text-[var(--text-muted)]">Lang</span> <span>C / C++</span> </span><span class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"> <span class="font-mono text-[10px] text-[var(--text-muted)]">Web</span> <span>Astro</span> </span><span class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"> <span class="font-mono text-[10px] text-[var(--text-muted)]">Design</span> <span>Tailwind CSS</span> </span><span class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"> <span class="font-mono text-[10px] text-[var(--text-muted)]">Runtime</span> <span>Node.js</span> </span><span class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"> <span class="font-mono text-[10px] text-[var(--text-muted)]">System</span> <span>Linux</span> </span><span class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"> <span class="font-mono text-[10px] text-[var(--text-muted)]">DevOps</span> <span>Git &amp; Actions</span> </span><span class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"> <span class="font-mono text-[10px] text-[var(--text-muted)]">Writing</span> <span>Markdown / LaTeX</span> </span><span class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"> <span class="font-mono text-[10px] text-[var(--text-muted)]">Explore</span> <span>AI Engineering</span> </span> </div> </div> </section>  </main> <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70"> <div class="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-8 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6"> <div class="flex flex-col gap-1"> <div class="flex items-center gap-2 text-[var(--text-secondary)]"> <span class="font-mono font-semibold text-[var(--text-primary)]">LY.</span> <span>© 2024–2026 躍</span> <span class="opacity-40">·</span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors"> CC BY-NC-SA 4.0 </a> </div> <p class="font-mono text-[11px] opacity-80">
+Powered by Astro & Tailwind · Hosted on GitHub Pages (ly-cd.github.io)
+</p> </div> <div class="flex flex-wrap items-center gap-4 font-mono text-[11px]"> <a href="https://github.com/ly-cd" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition-colors">
+GitHub
+</a> <a href="/tags" class="hover:text-[var(--text-primary)] transition-colors">Tags</a> <a href="/friends" class="hover:text-[var(--text-primary)] transition-colors">Friends</a> <a href="/rss.xml" class="hover:text-[var(--text-primary)] transition-colors">RSS</a> <a href="/sitemap-index.xml" class="hover:text-[var(--text-primary)] transition-colors">Sitemap</a> <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer" aria-label="回到顶部">
+↑ TOP
+</button> </div> </div> </footer> <div id="cmd-palette-backdrop" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/45 px-4 pt-[12vh] backdrop-blur-xs transition-opacity" role="dialog" aria-modal="true" aria-label="快捷搜索与命令面板"> <div id="cmd-palette-panel" class="w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl"> <!-- Search Input --> <div class="flex items-center gap-3 border-b border-[var(--border-subtle)] px-4 py-3.5"> <svg class="h-4 w-4 shrink-0 text-[var(--text-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <circle cx="11" cy="11" r="8"></circle> <path d="m21 21-4.3-4.3"></path> </svg> <input id="cmd-palette-input" type="text" autocomplete="off" placeholder="搜索文章、标签、分类，或输入指令…" class="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"> <kbd class="shrink-0 rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+ESC
+</kbd> </div> <!-- Results List --> <div id="cmd-palette-results" class="max-h-[55vh] overflow-y-auto p-2"></div> <!-- Footer hints --> <div class="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)]/60 px-4 py-2 font-mono text-[10px] text-[var(--text-muted)]"> <div class="flex items-center gap-3"> <span>↑↓ 导航</span> <span>↵ 打开</span> <span>ESC 关闭</span> </div> <span>LY blog · Command Palette</span> </div> </div> </div> <script>(function(){const githubUrl = "https://github.com/ly-cd";
+
+  (function () {
+    let indexCache = null;
+    let activeIdx = 0;
+    let flatItems = [];
+
+    const quickCommands = [
+      { type: 'action', title: '切换深色 / 浅色主题', subtitle: 'Toggle Color Theme', action: 'theme' },
+      { type: 'nav', title: '首页 · Bento 主页', subtitle: '/', href: '/' },
+      { type: 'nav', title: '全部文章', subtitle: '/posts', href: '/posts' },
+      { type: 'nav', title: '时间线归档', subtitle: '/archives', href: '/archives' },
+      { type: 'nav', title: '标签索引', subtitle: '/tags', href: '/tags' },
+      { type: 'nav', title: '项目作品', subtitle: '/projects', href: '/projects' },
+      { type: 'nav', title: '友情链接', subtitle: '/friends', href: '/friends' },
+      { type: 'nav', title: '关于 躍', subtitle: '/about', href: '/about' },
+      { type: 'nav', title: '访问 GitHub 主页', subtitle: githubUrl, href: githubUrl, external: true },
+      { type: 'nav', title: '订阅 RSS Feed', subtitle: '/rss.xml', href: '/rss.xml', external: true },
+    ];
+
+    async function loadIndex() {
+      if (indexCache) return indexCache;
+      try {
+        const res = await fetch('/search-index.json');
+        indexCache = await res.json();
+      } catch {
+        indexCache = [];
+      }
+      return indexCache;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render(query) {
+      const container = document.getElementById('cmd-palette-results');
+      if (!container) return;
+
+      const q = (query || '').trim().toLowerCase();
+      const posts = (indexCache || []).filter((p) => {
+        if (!q) return true;
+        const hay = `${p.title} ${p.description} ${p.category} ${(p.tags || []).join(' ')} ${p.content}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const cmds = quickCommands.filter((c) => {
+        if (!q) return true;
+        return `${c.title} ${c.subtitle}`.toLowerCase().includes(q);
+      });
+
+      flatItems = [];
+      let html = '';
+
+      if (posts.length > 0) {
+        html += `<div class="px-2.5 pt-2 pb-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted)]">文章 · Posts (${posts.length})</div>`;
+        posts.slice(0, 8).forEach((post) => {
+          const idx = flatItems.length;
+          flatItems.push({ kind: 'href', href: `/posts/${post.slug}` });
+          html += `
+            <button type="button" data-cmd-idx="${idx}" class="cmd-item flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors cursor-pointer">
+              <div class="min-w-0 flex-1">
+                <div class="truncate text-sm font-medium text-[var(--text-primary)]">${escapeHtml(post.title)}</div>
+                <div class="mt-0.5 truncate text-xs text-[var(--text-muted)]">${escapeHtml(post.description || post.excerpt || '')}</div>
+              </div>
+              <div class="flex shrink-0 items-center gap-2 font-mono text-[10px] text-[var(--text-muted)]">
+                <span class="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5">${escapeHtml(post.category)}</span>
+                <span>${escapeHtml(post.date)}</span>
+              </div>
+            </button>
+          `;
+        });
+      }
+
+      if (cmds.length > 0) {
+        html += `<div class="px-2.5 pt-3 pb-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted)]">快捷操作 · Commands</div>`;
+        cmds.forEach((cmd) => {
+          const idx = flatItems.length;
+          flatItems.push(
+            cmd.action === 'theme'
+              ? { kind: 'theme' }
+              : { kind: 'href', href: cmd.href, external: cmd.external }
+          );
+          html += `
+            <button type="button" data-cmd-idx="${idx}" class="cmd-item flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors cursor-pointer">
+              <span class="text-sm text-[var(--text-primary)]">${escapeHtml(cmd.title)}</span>
+              <span class="font-mono text-[11px] text-[var(--text-muted)]">${escapeHtml(cmd.subtitle)}</span>
+            </button>
+          `;
+        });
+      }
+
+      if (flatItems.length === 0) {
+        html = `<div class="px-4 py-10 text-center text-sm text-[var(--text-muted)]">没有找到与 “${escapeHtml(query)}” 匹配的内容</div>`;
+      }
+
+      container.innerHTML = html;
+      activeIdx = 0;
+      updateActive();
+
+      container.querySelectorAll('.cmd-item').forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          activeIdx = Number(el.dataset.cmdIdx);
+          updateActive();
+        });
+        el.addEventListener('click', () => {
+          execute(Number(el.dataset.cmdIdx));
+        });
+      });
+    }
+
+    function updateActive() {
+      const items = document.querySelectorAll('#cmd-palette-results .cmd-item');
+      items.forEach((el, idx) => {
+        const isActive = idx === activeIdx;
+        el.style.backgroundColor = isActive ? 'var(--bg-subtle)' : 'transparent';
+        if (isActive) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    function execute(idx) {
+      const item = flatItems[idx];
+      if (!item) return;
+      closePalette();
+      if (item.kind === 'theme') {
+        if (typeof window.__lyToggleTheme === 'function') window.__lyToggleTheme();
+      } else if (item.kind === 'href') {
+        if (item.external) {
+          window.open(item.href, '_blank', 'noopener,noreferrer');
+        } else {
+          window.location.href = item.href;
+        }
+      }
+    }
+
+    async function openPalette() {
+      const backdrop = document.getElementById('cmd-palette-backdrop');
+      const input = document.getElementById('cmd-palette-input');
+      if (!backdrop || !input) return;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+      input.value = '';
+      await loadIndex();
+      render('');
+      requestAnimationFrame(() => input.focus());
+    }
+
+    function closePalette() {
+      const backdrop = document.getElementById('cmd-palette-backdrop');
+      if (!backdrop) return;
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function bindPalette() {
+      document.querySelectorAll('[data-open-search]').forEach((btn) => {
+        if (btn.dataset.searchBound) return;
+        btn.dataset.searchBound = '1';
+        btn.addEventListener('click', openPalette);
+      });
+
+      const backdrop = document.getElementById('cmd-palette-backdrop');
+      const input = document.getElementById('cmd-palette-input');
+      if (backdrop && !backdrop.dataset.bound) {
+        backdrop.dataset.bound = '1';
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closePalette();
+        });
+      }
+      if (input && !input.dataset.bound) {
+        input.dataset.bound = '1';
+        input.addEventListener('input', (e) => render(e.target.value));
+      }
+    }
+
+    if (!window.__lyCmdKeyBound) {
+      window.__lyCmdKeyBound = true;
+      document.addEventListener('keydown', (e) => {
+        const backdrop = document.getElementById('cmd-palette-backdrop');
+        const isOpen = backdrop && !backdrop.classList.contains('hidden');
+
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (isOpen) closePalette();
+          else openPalette();
+          return;
+        }
+
+        if (!isOpen) return;
+
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closePalette();
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (flatItems.length > 0) {
+            activeIdx = (activeIdx + 1) % flatItems.length;
+            updateActive();
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (flatItems.length > 0) {
+            activeIdx = (activeIdx - 1 + flatItems.length) % flatItems.length;
+            updateActive();
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          execute(activeIdx);
+        }
+      });
+    }
+
+    bindPalette();
+    document.addEventListener('astro:page-load', bindPalette);
+  })();
+})();</script> <!-- Bento Card Cursor Spotlight --> <script>
+      (function () {
+        if (window.__lySpotlightBound) return;
+        window.__lySpotlightBound = true;
+        document.addEventListener(
+          'pointermove',
+          (e) => {
+            const card = e.target instanceof Element ? e.target.closest('.bento-card') : null;
+            if (!card) return;
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+          },
+          { passive: true }
+        );
+      })();
+    </script> </body> </html>
