@@ -1,0 +1,67 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getAllPosts, groupPostsByYear, formatMonthDay } from '@/utils/posts';
+
+const posts = await getAllPosts();
+const grouped = groupPostsByYear(posts);
+---
+
+<BaseLayout title="归档" description="按时间线整理的博客文章归档。">
+  <section class="animate-fade-up">
+    <div>
+      <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+        Timeline · {posts.length} Posts
+      </div>
+      <h1 class="mt-1.5 text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+        文章归档
+      </h1>
+      <p class="mt-2 text-sm text-[var(--text-secondary)]">
+        沿着时间轴回看每一次探索与记录。
+      </p>
+    </div>
+
+    <div class="mt-8 space-y-6">
+      {grouped.map(({ year, items }) => (
+        <div class="bento-card p-6 sm:p-7">
+          <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
+            <h2 class="font-mono text-2xl font-bold tracking-tight tabular-nums text-[var(--text-primary)]">
+              {year}
+            </h2>
+            <span class="rounded-lg bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-xs text-[var(--text-muted)] tabular-nums">
+              {items.length} 篇
+            </span>
+          </div>
+
+          <ul class="mt-4 divide-y divide-[var(--border-subtle)]">
+            {items.map((post) => (
+              <li>
+                <a
+                  href={`/posts/${post.slug}`}
+                  class="group flex flex-col gap-1.5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                >
+                  <div class="flex items-baseline gap-4 min-w-0">
+                    <time
+                      datetime={post.entry.data.pubDate.toISOString()}
+                      class="shrink-0 font-mono text-xs tabular-nums text-[var(--text-muted)]"
+                    >
+                      {formatMonthDay(post.entry.data.pubDate)}
+                    </time>
+                    <span class="truncate font-medium text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
+                      {post.entry.data.title}
+                    </span>
+                  </div>
+                  <div class="flex shrink-0 items-center gap-2 pl-12 sm:pl-0 font-mono text-[11px] text-[var(--text-muted)]">
+                    <span class="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-[var(--text-secondary)]">
+                      {post.entry.data.category}
+                    </span>
+                    <span class="tabular-nums">{post.wordCount} 字</span>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

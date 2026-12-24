@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostRow from '@/components/PostRow.astro';
+import { getAllPosts, getTagStats } from '@/utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  const tags = getTagStats(posts);
+  return tags.map(({ name }) => ({
+    params: { tag: name },
+    props: {
+      tag: name,
+      posts: posts.filter((p) => p.entry.data.tags.includes(name)),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`#${tag}`} description={`包含标签 #${tag} 的全部文章。`}>
+  <section class="animate-fade-up">
+    <div class="mb-6">
+      <a
+        href="/tags"
+        class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+      >
+        ← 全部标签
+      </a>
+    </div>
+
+    <div>
+      <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+        Tag Filter · {posts.length} Posts
+      </div>
+      <h1 class="mt-1.5 text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+        <span class="text-[var(--accent)]">#</span>{tag}
+      </h1>
+    </div>
+
+    <div class="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2">
+      {posts.map((post) => (
+        <PostRow post={post} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

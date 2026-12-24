@@ -1,0 +1,147 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE, TECH_STACK, SITE_TIMELINE } from '@/config/site';
+import { getAllPosts, getSiteStats } from '@/utils/posts';
+
+const posts = await getAllPosts();
+const stats = getSiteStats(posts);
+---
+
+<BaseLayout title="关于" description={`关于 ${SITE.author} 与 ${SITE.title}。`}>
+  <section class="grid grid-cols-1 gap-4 md:grid-cols-12 animate-fade-up">
+    <!-- Profile Card -->
+    <div class="bento-card md:col-span-8 p-6 sm:p-8">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+        <img
+          src={SITE.avatar}
+          alt={SITE.author}
+          width="88"
+          height="88"
+          class="h-20 w-20 sm:h-[88px] sm:w-[88px] rounded-2xl object-cover ring-1 ring-[var(--border-strong)]"
+        />
+        <div>
+          <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+            About Me · {SITE.handle}
+          </div>
+          <h1 class="mt-1 text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+            {SITE.author}
+          </h1>
+          <p class="mt-1.5 text-sm font-medium text-[var(--accent)]">
+            {SITE.description}
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+        <p>
+          你好，欢迎来到 <strong class="text-[var(--text-primary)]">{SITE.title}</strong>。这是我在互联网上的一块自留地，用来安放技术探索、踩坑总结、工具实验以及偶尔闪现的灵感。
+        </p>
+        <p>
+          最早在 2024 年春天用 Hexo + GitHub Pages 搭起了第一版博客；如今用 Astro 与 Tailwind CSS 将它彻底重写，希望让阅读更纯粹、让写作更顺手，也在保持极简与高效的同时，留住那些喜欢的诗意与细节。
+        </p>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-2.5">
+        <a
+          href={SITE.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl bg-[var(--text-primary)] px-4 py-2 text-xs font-medium text-[var(--bg-surface)] transition-opacity hover:opacity-90"
+        >
+          GitHub ↗
+        </a>
+        <a
+          href="/posts"
+          class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/60 px-4 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+        >
+          浏览文章
+        </a>
+        <a
+          href="/rss.xml"
+          class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 font-mono text-xs text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+        >
+          RSS Feed
+        </a>
+      </div>
+    </div>
+
+    <!-- Now Card -->
+    <div class="bento-card md:col-span-4 flex flex-col justify-between p-6">
+      <div>
+        <div class="flex items-center justify-between font-mono text-xs text-[var(--text-muted)]">
+          <span>NOW · 近期在做</span>
+          <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        </div>
+        <ul class="mt-4 space-y-3">
+          {SITE.now.map((item, i) => (
+            <li class="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
+              <span class="mt-0.5 font-mono text-xs text-[var(--accent)]">0{i + 1}</span>
+              <span class="leading-relaxed">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="mt-6 border-t border-[var(--border-subtle)] pt-3.5 font-mono text-[11px] text-[var(--text-muted)] flex justify-between">
+        <span>已累计运行</span>
+        <span class="text-[var(--text-primary)] tabular-nums">{stats.runningDays} 天</span>
+      </div>
+    </div>
+
+    <!-- Motto Collection Card -->
+    <div class="bento-card md:col-span-5 p-6">
+      <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+        Favorite Lines · 喜欢的句子
+      </div>
+      <div class="mt-4 space-y-4">
+        {SITE.mottos.map((m) => (
+          <blockquote class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/45 p-4">
+            <p class="font-serif text-[15px] leading-relaxed text-[var(--text-primary)]">
+              「{m.text}」
+            </p>
+            <footer class="mt-1.5 font-mono text-[11px] text-[var(--text-muted)]">
+              — {m.source}
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+
+    <!-- Site Evolution Timeline -->
+    <div class="bento-card md:col-span-7 p-6">
+      <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+        Changelog · 建站历程
+      </div>
+      <ol class="mt-5 space-y-5 border-l border-[var(--border-subtle)] pl-5">
+        {SITE_TIMELINE.map((item, idx) => (
+          <li class="relative">
+            <span
+              class:list={[
+                'absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-[var(--bg-surface)]',
+                idx === 0 ? 'bg-[var(--accent)]' : 'bg-[var(--border-strong)]',
+              ]}
+            />
+            <div class="font-mono text-xs text-[var(--text-muted)] tabular-nums">{item.date}</div>
+            <h3 class="mt-1 font-semibold text-sm text-[var(--text-primary)]">{item.title}</h3>
+            <p class="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">{item.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <!-- Tech Stack Full Width -->
+    <div class="bento-card md:col-span-12 p-6">
+      <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+        Toolkit · 常用技术栈与工具
+      </div>
+      <div class="mt-4 flex flex-wrap gap-2">
+        {TECH_STACK.map((item) => (
+          <span class="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]">
+            <span class="font-mono text-[10px] text-[var(--text-muted)]">{item.category}</span>
+            <span>{item.name}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

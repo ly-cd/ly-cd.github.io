@@ -1,0 +1,66 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getAllPosts, getTagStats, getCategoryStats } from '@/utils/posts';
+
+const posts = await getAllPosts();
+const tags = getTagStats(posts);
+const categories = getCategoryStats(posts);
+---
+
+<BaseLayout title="标签" description="按标签与分类浏览博客文章。">
+  <section class="animate-fade-up">
+    <div>
+      <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+        Taxonomy · {tags.length} Tags / {categories.length} Categories
+      </div>
+      <h1 class="mt-1.5 text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+        标签与分类
+      </h1>
+      <p class="mt-2 text-sm text-[var(--text-secondary)]">
+        按主题快速索引相关笔记与文章。
+      </p>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-12">
+      <!-- Tags Bento Card -->
+      <div class="bento-card md:col-span-8 p-6 sm:p-7">
+        <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+          All Tags ({tags.length})
+        </div>
+        <div class="mt-5 flex flex-wrap gap-2.5">
+          {tags.map((tag) => (
+            <a
+              href={`/tags/${encodeURIComponent(tag.name)}`}
+              class="group inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/55 px-3.5 py-2 text-sm font-medium text-[var(--text-primary)] transition-all hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
+            >
+              <span class="font-mono text-xs text-[var(--text-muted)] group-hover:text-[var(--accent)]">
+                #
+              </span>
+              <span>{tag.name}</span>
+              <span class="rounded-md bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-[var(--text-muted)]">
+                {tag.count}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Categories Summary Card -->
+      <div class="bento-card md:col-span-4 p-6 sm:p-7">
+        <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+          Categories ({categories.length})
+        </div>
+        <ul class="mt-5 space-y-2.5">
+          {categories.map((cat) => (
+            <li class="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/40 px-3.5 py-2.5 text-sm">
+              <span class="font-medium text-[var(--text-primary)]">{cat.name}</span>
+              <span class="font-mono text-xs tabular-nums text-[var(--text-muted)]">
+                {cat.count} 篇
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

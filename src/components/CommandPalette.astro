@@ -1,0 +1,273 @@
+---
+import { SITE } from '@/config/site';
+---
+
+<div
+  id="cmd-palette-backdrop"
+  class="fixed inset-0 z-50 hidden items-start justify-center bg-black/45 px-4 pt-[12vh] backdrop-blur-xs transition-opacity"
+  role="dialog"
+  aria-modal="true"
+  aria-label="快捷搜索与命令面板"
+>
+  <div
+    id="cmd-palette-panel"
+    class="w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl"
+  >
+    <!-- Search Input -->
+    <div class="flex items-center gap-3 border-b border-[var(--border-subtle)] px-4 py-3.5">
+      <svg class="h-4 w-4 shrink-0 text-[var(--text-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <input
+        id="cmd-palette-input"
+        type="text"
+        autocomplete="off"
+        placeholder="搜索文章、标签、分类，或输入指令…"
+        class="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+      />
+      <kbd
+        class="shrink-0 rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]"
+      >
+        ESC
+      </kbd>
+    </div>
+
+    <!-- Results List -->
+    <div id="cmd-palette-results" class="max-h-[55vh] overflow-y-auto p-2"></div>
+
+    <!-- Footer hints -->
+    <div
+      class="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)]/60 px-4 py-2 font-mono text-[10px] text-[var(--text-muted)]"
+    >
+      <div class="flex items-center gap-3">
+        <span>↑↓ 导航</span>
+        <span>↵ 打开</span>
+        <span>ESC 关闭</span>
+      </div>
+      <span>{SITE.title} · Command Palette</span>
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ githubUrl: SITE.github }}>
+  (function () {
+    let indexCache = null;
+    let activeIdx = 0;
+    let flatItems = [];
+
+    const quickCommands = [
+      { type: 'action', title: '切换深色 / 浅色主题', subtitle: 'Toggle Color Theme', action: 'theme' },
+      { type: 'nav', title: '首页 · Bento 主页', subtitle: '/', href: '/' },
+      { type: 'nav', title: '全部文章', subtitle: '/posts', href: '/posts' },
+      { type: 'nav', title: '时间线归档', subtitle: '/archives', href: '/archives' },
+      { type: 'nav', title: '标签索引', subtitle: '/tags', href: '/tags' },
+      { type: 'nav', title: '项目作品', subtitle: '/projects', href: '/projects' },
+      { type: 'nav', title: '友情链接', subtitle: '/friends', href: '/friends' },
+      { type: 'nav', title: '关于 躍', subtitle: '/about', href: '/about' },
+      { type: 'nav', title: '访问 GitHub 主页', subtitle: githubUrl, href: githubUrl, external: true },
+      { type: 'nav', title: '订阅 RSS Feed', subtitle: '/rss.xml', href: '/rss.xml', external: true },
+    ];
+
+    async function loadIndex() {
+      if (indexCache) return indexCache;
+      try {
+        const res = await fetch('/search-index.json');
+        indexCache = await res.json();
+      } catch {
+        indexCache = [];
+      }
+      return indexCache;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render(query) {
+      const container = document.getElementById('cmd-palette-results');
+      if (!container) return;
+
+      const q = (query || '').trim().toLowerCase();
+      const posts = (indexCache || []).filter((p) => {
+        if (!q) return true;
+        const hay = `${p.title} ${p.description} ${p.category} ${(p.tags || []).join(' ')} ${p.content}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const cmds = quickCommands.filter((c) => {
+        if (!q) return true;
+        return `${c.title} ${c.subtitle}`.toLowerCase().includes(q);
+      });
+
+      flatItems = [];
+      let html = '';
+
+      if (posts.length > 0) {
+        html += `<div class="px-2.5 pt-2 pb-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted)]">文章 · Posts (${posts.length})</div>`;
+        posts.slice(0, 8).forEach((post) => {
+          const idx = flatItems.length;
+          flatItems.push({ kind: 'href', href: `/posts/${post.slug}` });
+          html += `
+            <button type="button" data-cmd-idx="${idx}" class="cmd-item flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors cursor-pointer">
+              <div class="min-w-0 flex-1">
+                <div class="truncate text-sm font-medium text-[var(--text-primary)]">${escapeHtml(post.title)}</div>
+                <div class="mt-0.5 truncate text-xs text-[var(--text-muted)]">${escapeHtml(post.description || post.excerpt || '')}</div>
+              </div>
+              <div class="flex shrink-0 items-center gap-2 font-mono text-[10px] text-[var(--text-muted)]">
+                <span class="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5">${escapeHtml(post.category)}</span>
+                <span>${escapeHtml(post.date)}</span>
+              </div>
+            </button>
+          `;
+        });
+      }
+
+      if (cmds.length > 0) {
+        html += `<div class="px-2.5 pt-3 pb-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted)]">快捷操作 · Commands</div>`;
+        cmds.forEach((cmd) => {
+          const idx = flatItems.length;
+          flatItems.push(
+            cmd.action === 'theme'
+              ? { kind: 'theme' }
+              : { kind: 'href', href: cmd.href, external: cmd.external }
+          );
+          html += `
+            <button type="button" data-cmd-idx="${idx}" class="cmd-item flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors cursor-pointer">
+              <span class="text-sm text-[var(--text-primary)]">${escapeHtml(cmd.title)}</span>
+              <span class="font-mono text-[11px] text-[var(--text-muted)]">${escapeHtml(cmd.subtitle)}</span>
+            </button>
+          `;
+        });
+      }
+
+      if (flatItems.length === 0) {
+        html = `<div class="px-4 py-10 text-center text-sm text-[var(--text-muted)]">没有找到与 “${escapeHtml(query)}” 匹配的内容</div>`;
+      }
+
+      container.innerHTML = html;
+      activeIdx = 0;
+      updateActive();
+
+      container.querySelectorAll('.cmd-item').forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          activeIdx = Number(el.dataset.cmdIdx);
+          updateActive();
+        });
+        el.addEventListener('click', () => {
+          execute(Number(el.dataset.cmdIdx));
+        });
+      });
+    }
+
+    function updateActive() {
+      const items = document.querySelectorAll('#cmd-palette-results .cmd-item');
+      items.forEach((el, idx) => {
+        const isActive = idx === activeIdx;
+        el.style.backgroundColor = isActive ? 'var(--bg-subtle)' : 'transparent';
+        if (isActive) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    function execute(idx) {
+      const item = flatItems[idx];
+      if (!item) return;
+      closePalette();
+      if (item.kind === 'theme') {
+        if (typeof window.__lyToggleTheme === 'function') window.__lyToggleTheme();
+      } else if (item.kind === 'href') {
+        if (item.external) {
+          window.open(item.href, '_blank', 'noopener,noreferrer');
+        } else {
+          window.location.href = item.href;
+        }
+      }
+    }
+
+    async function openPalette() {
+      const backdrop = document.getElementById('cmd-palette-backdrop');
+      const input = document.getElementById('cmd-palette-input');
+      if (!backdrop || !input) return;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+      input.value = '';
+      await loadIndex();
+      render('');
+      requestAnimationFrame(() => input.focus());
+    }
+
+    function closePalette() {
+      const backdrop = document.getElementById('cmd-palette-backdrop');
+      if (!backdrop) return;
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function bindPalette() {
+      document.querySelectorAll('[data-open-search]').forEach((btn) => {
+        if (btn.dataset.searchBound) return;
+        btn.dataset.searchBound = '1';
+        btn.addEventListener('click', openPalette);
+      });
+
+      const backdrop = document.getElementById('cmd-palette-backdrop');
+      const input = document.getElementById('cmd-palette-input');
+      if (backdrop && !backdrop.dataset.bound) {
+        backdrop.dataset.bound = '1';
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closePalette();
+        });
+      }
+      if (input && !input.dataset.bound) {
+        input.dataset.bound = '1';
+        input.addEventListener('input', (e) => render(e.target.value));
+      }
+    }
+
+    if (!window.__lyCmdKeyBound) {
+      window.__lyCmdKeyBound = true;
+      document.addEventListener('keydown', (e) => {
+        const backdrop = document.getElementById('cmd-palette-backdrop');
+        const isOpen = backdrop && !backdrop.classList.contains('hidden');
+
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (isOpen) closePalette();
+          else openPalette();
+          return;
+        }
+
+        if (!isOpen) return;
+
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closePalette();
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (flatItems.length > 0) {
+            activeIdx = (activeIdx + 1) % flatItems.length;
+            updateActive();
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (flatItems.length > 0) {
+            activeIdx = (activeIdx - 1 + flatItems.length) % flatItems.length;
+            updateActive();
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          execute(activeIdx);
+        }
+      });
+    }
+
+    bindPalette();
+    document.addEventListener('astro:page-load', bindPalette);
+  })();
+</script>

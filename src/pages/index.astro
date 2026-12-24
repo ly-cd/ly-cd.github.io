@@ -1,0 +1,502 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostRow from '@/components/PostRow.astro';
+import { SITE, TECH_STACK, PROJECTS, FRIENDS } from '@/config/site';
+import { getAllPosts, getSiteStats } from '@/utils/posts';
+
+const posts = await getAllPosts();
+const stats = getSiteStats(posts);
+
+// Pin featured posts first on homepage while preserving chronology
+const homepagePosts = [...posts]
+  .sort((a, b) => Number(b.entry.data.featured) - Number(a.entry.data.featured))
+  .slice(0, 5);
+
+const featuredProjects = PROJECTS.slice(0, 3);
+
+// Build a clean 28-cell activity visual seeded by post timestamps + subtle baseline
+const activityCells = Array.from({ length: 28 }, (_, i) => {
+  const level = (i * 7 + posts.length * 3) % 5 === 0 ? 3 : (i * 5 + 2) % 4 === 0 ? 2 : (i % 3 === 0 ? 1 : 0);
+  return level;
+});
+---
+
+<BaseLayout>
+  <!-- HERO BENTO GRID -->
+  <section class="grid grid-cols-1 gap-4 md:grid-cols-12 animate-fade-up">
+    <!-- Card 1: Main Identity Hero (8 cols, 2 rows) -->
+    <div class="bento-card md:col-span-8 md:row-span-2 flex flex-col justify-between p-6 sm:p-8">
+      <!-- Subtle geometric blueprint constellation -->
+      <svg
+        aria-hidden="true"
+        class="bento-decor pointer-events-none absolute -top-6 -right-6 z-0 h-56 w-56 text-[var(--text-primary)] opacity-[0.05] dark:opacity-[0.075]"
+        viewBox="0 0 220 220"
+        fill="none"
+      >
+        <circle cx="150" cy="70" r="56" stroke="currentColor" stroke-dasharray="3 5" />
+        <circle cx="150" cy="70" r="92" stroke="currentColor" stroke-opacity="0.5" />
+        <line x1="65" y1="135" x2="150" y2="70" stroke="currentColor" />
+        <line x1="150" y1="70" x2="195" y2="115" stroke="currentColor" />
+        <line x1="115" y1="30" x2="150" y2="70" stroke="currentColor" />
+        <circle cx="65" cy="135" r="3" fill="currentColor" />
+        <circle cx="150" cy="70" r="4" fill="currentColor" />
+        <circle cx="195" cy="115" r="2.5" fill="currentColor" />
+        <circle cx="115" cy="30" r="2.5" fill="currentColor" />
+      </svg>
+
+      <div>
+        <!-- Avatar + Live Status -->
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="relative">
+            <img
+              src={SITE.avatar}
+              alt={SITE.author}
+              width="72"
+              height="72"
+              class="h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-2xl object-cover ring-1 ring-[var(--border-strong)] shadow-sm"
+            />
+            <span
+              class="absolute -right-1 -bottom-1 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--bg-surface)] ring-1 ring-[var(--border-subtle)]"
+              title={SITE.status}
+            >
+              <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span
+                class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                {SITE.status}
+              </span>
+              <span class="font-mono text-xs text-[var(--text-muted)]">{SITE.handle}</span>
+            </div>
+            <span class="font-mono text-[11px] text-[var(--text-muted)]">
+              {SITE.location} · {SITE.url.replace(/^https?:\/\//, '')}
+            </span>
+          </div>
+        </div>
+
+        <!-- Headline & Epigraph -->
+        <h1 class="mt-6 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          你好，我是 <span class="text-[var(--accent)]">{SITE.author}</span>
+        </h1>
+
+        <p class="mt-3 text-base font-medium leading-relaxed text-[var(--text-primary)]/90 sm:text-lg">
+          {SITE.description}
+        </p>
+
+        <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
+          {SITE.bio}
+        </p>
+      </div>
+
+      <!-- Actions -->
+      <div class="mt-7 flex flex-wrap items-center gap-2.5">
+        <a
+          href="/posts"
+          class="group inline-flex items-center gap-2 rounded-xl bg-[var(--text-primary)] px-4 py-2.5 text-sm font-medium text-[var(--bg-surface)] transition-all hover:opacity-90"
+        >
+          <span>阅读文章</span>
+          <span class="transition-transform group-hover:translate-x-0.5">→</span>
+        </a>
+        <a
+          href="/about"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-all hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
+        >
+          关于我
+        </a>
+        <a
+          href={SITE.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+          </svg>
+          GitHub
+        </a>
+        <button
+          type="button"
+          data-open-search
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 font-mono text-xs text-[var(--text-muted)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
+        >
+          <span>⌘K 检索</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Card 2: Live Shanghai Clock & Uptime (4 cols) -->
+    <div class="bento-card md:col-span-4 flex flex-col justify-between p-5 sm:p-6">
+      <div class="flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
+        <span class="flex items-center gap-1.5">
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
+          LOCAL TIME
+        </span>
+        <span id="clock-period" class="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px]">
+          UTC+8
+        </span>
+      </div>
+
+      <div class="my-4">
+        <div
+          id="live-clock-time"
+          class="font-mono text-3xl font-semibold tracking-tight tabular-nums text-[var(--text-primary)]"
+        >
+          --:--:--
+        </div>
+        <div id="live-clock-date" class="mt-1 font-mono text-xs text-[var(--text-muted)]">
+          Asia / Shanghai
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 font-mono text-[11px] text-[var(--text-muted)]">
+        <span>建站运行</span>
+        <span class="tabular-nums font-medium text-[var(--text-primary)]">
+          {stats.runningDays} 天
+        </span>
+      </div>
+    </div>
+
+    <!-- Card 3: Interactive Poetic Motto Switcher (4 cols) -->
+    <button
+      type="button"
+      id="motto-card"
+      class="bento-card bento-interactive md:col-span-4 flex flex-col justify-between p-5 sm:p-6 text-left cursor-pointer"
+      title="点击切换下一句摘录"
+    >
+      <div class="flex w-full items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
+        <span>EPIGRAPH · 摘录</span>
+        <span id="motto-index" class="tabular-nums">01 / 0{SITE.mottos.length}</span>
+      </div>
+
+      <blockquote class="my-4">
+        <p
+          id="motto-text"
+          class="font-serif text-[17px] leading-relaxed text-[var(--text-primary)] transition-opacity duration-200"
+        >
+          「{SITE.mottos[0].text}」
+        </p>
+      </blockquote>
+
+      <div class="flex w-full items-center justify-between border-t border-[var(--border-subtle)] pt-3 font-mono text-[11px] text-[var(--text-muted)]">
+        <span id="motto-source" class="truncate pr-2">{SITE.mottos[0].source}</span>
+        <span class="shrink-0 text-[10px] opacity-70">点击切换 ↻</span>
+      </div>
+    </button>
+
+    <!-- Card 4: Site Telemetry & Writing Rhythm (5 cols) -->
+    <div class="bento-card md:col-span-5 flex flex-col justify-between p-5 sm:p-6">
+      <div class="flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
+        <span>TELEMETRY · 站点统计</span>
+        <a href="/archives" class="hover:text-[var(--accent)] transition-colors">归档 →</a>
+      </div>
+
+      <div class="mt-4 grid grid-cols-3 gap-3">
+        <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 p-3">
+          <div class="font-mono text-xl font-bold tabular-nums text-[var(--text-primary)]">
+            {stats.postCount}
+          </div>
+          <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">文章篇数</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 p-3">
+          <div class="font-mono text-xl font-bold tabular-nums text-[var(--text-primary)]">
+            {stats.formattedWords}
+          </div>
+          <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">累计字数</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 p-3">
+          <div class="font-mono text-xl font-bold tabular-nums text-[var(--text-primary)]">
+            {stats.tagCount}
+          </div>
+          <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">知识标签</div>
+        </div>
+      </div>
+
+      <!-- Minimal Contribution Grid Accent -->
+      <div class="mt-4 flex items-center justify-between gap-2 pt-1">
+        <div class="grid flex-1 grid-cols-14 gap-1" aria-hidden="true">
+          {activityCells.map((lvl) => (
+            <span
+              class:list={[
+                'h-2.5 rounded-[3px] transition-colors',
+                lvl === 0 && 'bg-[var(--bg-subtle)]',
+                lvl === 1 && 'bg-blue-500/20 dark:bg-blue-400/20',
+                lvl === 2 && 'bg-blue-500/45 dark:bg-blue-400/45',
+                lvl === 3 && 'bg-blue-600/80 dark:bg-blue-400/85',
+              ]}
+            />
+          ))}
+        </div>
+        <span class="shrink-0 font-mono text-[10px] text-[var(--text-muted)]">SINCE 2024</span>
+      </div>
+    </div>
+
+    <!-- Card 5: Tech Stack & Now Focus (7 cols) -->
+    <div class="bento-card md:col-span-7 flex flex-col justify-between p-5 sm:p-6">
+      <div class="flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
+        <span>STACK & FOCUS · 技术与近期关注</span>
+        <span class="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px]">BUILDING</span>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        {TECH_STACK.map((item) => (
+          <span
+            class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/55 px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
+          >
+            <span class="font-mono text-[10px] text-[var(--text-muted)]">{item.category}</span>
+            <span>{item.name}</span>
+          </span>
+        ))}
+      </div>
+
+      <div
+        class="mt-4 flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/40 px-3 py-2 font-mono text-xs text-[var(--text-secondary)]"
+      >
+        <span class="text-[var(--accent)] font-bold">&gt;_</span>
+        <span class="truncate">Now: {SITE.now[0]}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST WRITING SECTION -->
+  <section class="mt-12 animate-fade-up" style="animation-delay: 80ms;">
+    <div class="mb-5 flex items-end justify-between gap-4">
+      <div>
+        <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+          01 / Latest Writing
+        </div>
+        <h2 class="mt-1 text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+          最新文章
+        </h2>
+      </div>
+      <a
+        href="/posts"
+        class="group inline-flex items-center gap-1 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"
+      >
+        <span>查看全部 ({stats.postCount})</span>
+        <span class="transition-transform group-hover:translate-x-0.5">→</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      {homepagePosts.map((post, idx) => (
+        <PostRow post={post} featuredStyle={idx === 0 && homepagePosts.length % 2 === 1} />
+      ))}
+    </div>
+  </section>
+
+  <!-- PROJECTS & FRIENDS BENTO SPLIT -->
+  <section
+    class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-12 animate-fade-up"
+    style="animation-delay: 140ms;"
+  >
+    <!-- Projects Preview (7 cols) -->
+    <div class="bento-card md:col-span-7 flex flex-col justify-between p-6">
+      <div>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+              02 / Selected Projects
+            </div>
+            <h2 class="mt-1 text-lg font-bold tracking-tight text-[var(--text-primary)]">
+              项目与实验
+            </h2>
+          </div>
+          <a
+            href="/projects"
+            class="font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+          >
+            全部 →
+          </a>
+        </div>
+
+        <div class="mt-4 divide-y divide-[var(--border-subtle)]">
+          {featuredProjects.map((project) => (
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-start justify-between gap-4 py-3.5 first:pt-1 last:pb-0 transition-colors"
+            >
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-semibold text-sm text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                    {project.name}
+                  </span>
+                  <span
+                    class:list={[
+                      'inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10px]',
+                      project.status === 'Active'
+                        ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+                        : 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
+                    ]}
+                  >
+                    <span
+                      class:list={[
+                        'h-1.5 w-1.5 rounded-full',
+                        project.status === 'Active' ? 'bg-emerald-500' : 'bg-amber-500',
+                      ]}
+                    />
+                    {project.status}
+                  </span>
+                </div>
+                <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                  {project.description}
+                </p>
+              </div>
+              <span class="shrink-0 font-mono text-xs text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]">
+                ↗
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Friends & Links Preview (5 cols) -->
+    <div class="bento-card md:col-span-5 flex flex-col justify-between p-6">
+      <div>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+              03 / Blogroll
+            </div>
+            <h2 class="mt-1 text-lg font-bold tracking-tight text-[var(--text-primary)]">
+              友情链接
+            </h2>
+          </div>
+          <a
+            href="/friends"
+            class="font-mono text-xs text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+          >
+            全部 →
+          </a>
+        </div>
+
+        <div class="mt-4 space-y-2.5">
+          {FRIENDS.map((friend) => (
+            <a
+              href={friend.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/40 p-2.5 transition-all hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
+            >
+              <img
+                src={friend.avatar}
+                alt={friend.name}
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror={`this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="%232563eb"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="white" font-family="sans-serif" font-size="26" font-weight="600">${encodeURIComponent(friend.name.slice(0, 1))}</text></svg>';`}
+                class="h-9 w-9 shrink-0 rounded-lg object-cover ring-1 ring-[var(--border-subtle)]"
+              />
+              <div class="min-w-0 flex-1">
+                <div class="truncate text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                  {friend.name}
+                </div>
+                <div class="truncate text-xs text-[var(--text-muted)]">{friend.desc}</div>
+              </div>
+              <span class="font-mono text-xs text-[var(--text-muted)] opacity-0 transition-opacity group-hover:opacity-100">
+                ↗
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <a
+        href="/friends#apply"
+        class="mt-4 inline-flex items-center justify-between rounded-xl border border-dashed border-[var(--border-strong)] px-3.5 py-2 font-mono text-[11px] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+      >
+        <span>欢迎交换友链 · 获取本站信息</span>
+        <span>+</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline define:vars={{ mottos: SITE.mottos, timezone: SITE.timezone }}>
+  (function () {
+    let clockTimer = null;
+
+    function initHomeWidgets() {
+      // 1. Live Clock
+      const timeEl = document.getElementById('live-clock-time');
+      const dateEl = document.getElementById('live-clock-date');
+      const periodEl = document.getElementById('clock-period');
+
+      if (clockTimer) {
+        clearInterval(clockTimer);
+        clockTimer = null;
+      }
+
+      if (timeEl && dateEl) {
+        const timeFmt = new Intl.DateTimeFormat('zh-CN', {
+          timeZone: timezone,
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        });
+        const dateFmt = new Intl.DateTimeFormat('zh-CN', {
+          timeZone: timezone,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          weekday: 'short',
+        });
+        const hourFmt = new Intl.DateTimeFormat('en-US', {
+          timeZone: timezone,
+          hour: 'numeric',
+          hour12: false,
+        });
+
+        const tick = () => {
+          const now = new Date();
+          timeEl.textContent = timeFmt.format(now);
+          dateEl.textContent = dateFmt.format(now);
+          if (periodEl) {
+            const h = Number(hourFmt.format(now));
+            periodEl.textContent = h >= 6 && h < 18 ? 'DAY · UTC+8' : 'NIGHT · UTC+8';
+          }
+        };
+
+        tick();
+        clockTimer = setInterval(tick, 1000);
+      }
+
+      // 2. Interactive Motto Switcher
+      const card = document.getElementById('motto-card');
+      const textEl = document.getElementById('motto-text');
+      const sourceEl = document.getElementById('motto-source');
+      const idxEl = document.getElementById('motto-index');
+
+      if (card && textEl && sourceEl && idxEl && !card.dataset.bound) {
+        card.dataset.bound = '1';
+        let current = 0;
+        card.addEventListener('click', () => {
+          current = (current + 1) % mottos.length;
+          textEl.style.opacity = '0';
+          setTimeout(() => {
+            textEl.textContent = `「${mottos[current].text}」`;
+            sourceEl.textContent = mottos[current].source;
+            idxEl.textContent = `${String(current + 1).padStart(2, '0')} / ${String(mottos.length).padStart(2, '0')}`;
+            textEl.style.opacity = '1';
+          }, 140);
+        });
+      }
+    }
+
+    initHomeWidgets();
+    document.addEventListener('astro:page-load', initHomeWidgets);
+    document.addEventListener('astro:before-swap', () => {
+      if (clockTimer) {
+        clearInterval(clockTimer);
+        clockTimer = null;
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,124 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { FRIENDS, SITE } from '@/config/site';
+
+const groups = ['小伙伴', '推荐博客'] as const;
+
+const siteInfoYaml = `name: ${SITE.title}
+link: ${SITE.url}/
+avatar: ${SITE.url}${SITE.avatar}
+desc: ${SITE.description}`;
+---
+
+<BaseLayout title="友情链接" description="志同道合的朋友与值得常逛的独立博客。">
+  <section class="animate-fade-up">
+    <div>
+      <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+        Blogroll · {FRIENDS.length} Links
+      </div>
+      <h1 class="mt-1.5 text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+        友情链接
+      </h1>
+      <p class="mt-2 text-sm text-[var(--text-secondary)]">
+        海内存知己，天涯若比邻。这里收录了小伙伴和喜爱的独立博客。
+      </p>
+    </div>
+
+    <div class="mt-8 space-y-8">
+      {groups.map((group) => {
+        const list = FRIENDS.filter((f) => f.group === group);
+        if (!list.length) return null;
+        return (
+          <div>
+            <div class="mb-3.5 flex items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"></span>
+              <span>{group}</span>
+              <span class="opacity-50">({list.length})</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {list.map((friend) => (
+                <a
+                  href={friend.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bento-card bento-interactive group flex items-center gap-4 p-4 sm:p-5"
+                >
+                  <img
+                    src={friend.avatar}
+                    alt={friend.name}
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    onerror={`this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="%232563eb"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="white" font-family="sans-serif" font-size="26" font-weight="600">${encodeURIComponent(friend.name.slice(0, 1))}</text></svg>';`}
+                    class="h-12 w-12 shrink-0 rounded-xl object-cover ring-1 ring-[var(--border-subtle)] transition-transform group-hover:scale-105"
+                  />
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <h2 class="truncate font-semibold text-sm text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                        {friend.name}
+                      </h2>
+                      <span class="font-mono text-xs text-[var(--text-muted)] opacity-0 transition-opacity group-hover:opacity-100">
+                        ↗
+                      </span>
+                    </div>
+                    <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {friend.desc}
+                    </p>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+
+    <!-- Apply / Exchange Card -->
+    <div id="apply" class="bento-card mt-10 p-6 sm:p-7">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+            Exchange Link · 本站信息
+          </div>
+          <h2 class="mt-1 text-lg font-bold text-[var(--text-primary)]">欢迎交换友链</h2>
+          <p class="mt-1 text-xs text-[var(--text-secondary)]">
+            如需交换友链，可在 GitHub 仓库提 Issue / PR，或修改 <code class="font-mono">src/config/site.ts</code>。
+          </p>
+        </div>
+
+        <button
+          type="button"
+          id="copy-site-info-btn"
+          data-copy-text={siteInfoYaml}
+          class="self-start sm:self-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 font-mono text-xs text-[var(--text-primary)] transition-all hover:border-[var(--border-strong)] cursor-pointer"
+        >
+          复制本站信息
+        </button>
+      </div>
+
+      <pre class="mt-4 overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/60 p-4 font-mono text-xs leading-relaxed text-[var(--text-secondary)]">{siteInfoYaml}</pre>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    function bindCopy() {
+      const btn = document.getElementById('copy-site-info-btn');
+      if (!btn || btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copyText || '');
+          const old = btn.textContent;
+          btn.textContent = '已复制 ✓';
+          setTimeout(() => {
+            btn.textContent = old;
+          }, 1800);
+        } catch {}
+      });
+    }
+    bindCopy();
+    document.addEventListener('astro:page-load', bindCopy);
+  })();
+</script>

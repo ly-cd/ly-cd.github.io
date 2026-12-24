@@ -1,0 +1,55 @@
+---
+import { SITE } from '@/config/site';
+
+const currentYear = new Date().getFullYear();
+const startYear = new Date(SITE.since).getFullYear();
+const yearLabel = currentYear > startYear ? `${startYear}–${currentYear}` : `${currentYear}`;
+---
+
+<footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70">
+  <div
+    class="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-8 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6"
+  >
+    <div class="flex flex-col gap-1">
+      <div class="flex items-center gap-2 text-[var(--text-secondary)]">
+        <span class="font-mono font-semibold text-[var(--text-primary)]">{SITE.brand}</span>
+        <span>© {yearLabel} {SITE.author}</span>
+        <span class="opacity-40">·</span>
+        <a
+          href={SITE.license.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-[var(--text-primary)] transition-colors"
+        >
+          {SITE.license.name}
+        </a>
+      </div>
+      <p class="font-mono text-[11px] opacity-80">
+        Powered by Astro & Tailwind · Hosted on GitHub Pages ({SITE.url.replace(/^https?:\/\//, '')})
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4 font-mono text-[11px]">
+      <a
+        href={SITE.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-[var(--text-primary)] transition-colors"
+      >
+        GitHub
+      </a>
+      <a href="/tags" class="hover:text-[var(--text-primary)] transition-colors">Tags</a>
+      <a href="/friends" class="hover:text-[var(--text-primary)] transition-colors">Friends</a>
+      <a href="/rss.xml" class="hover:text-[var(--text-primary)] transition-colors">RSS</a>
+      <a href="/sitemap-index.xml" class="hover:text-[var(--text-primary)] transition-colors">Sitemap</a>
+      <button
+        type="button"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        class="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
+        aria-label="回到顶部"
+      >
+        ↑ TOP
+      </button>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,388 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TableOfContents from '@/components/TableOfContents.astro';
+import { SITE } from '@/config/site';
+import { getAllPosts, formatDate, type PostMeta } from '@/utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.slug },
+    props: {
+      post,
+      prevPost: index < posts.length - 1 ? posts[index + 1] : null,
+      nextPost: index > 0 ? posts[index - 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  post: PostMeta;
+  prevPost: PostMeta | null;
+  nextPost: PostMeta | null;
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { entry, wordCount, readingTime, excerpt } = post;
+const { Content, headings } = await render(entry);
+
+const hasMath = /(\$\$[\s\S]*?\$\$|\$[^$\n]+\$)/.test(entry.body || '');
+const permalink = new URL(`/posts/${post.slug}`, SITE.url).href;
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={excerpt}
+  type="article"
+  includeKatex={hasMath}
+>
+  <!-- Top Reading Progress Bar -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed top-0 left-0 z-50 h-[2.5px] w-full bg-transparent"
+  >
+    <div
+      id="reading-progress-bar"
+      class="h-full w-0 bg-[var(--accent)] transition-[width] duration-75 ease-out"
+    ></div>
+  </div>
+
+  <!-- Back link -->
+  <div class="mb-6 animate-fade-up">
+    <a
+      href="/posts"
+      class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+    >
+      <span>←</span>
+      <span>返回文章列表</span>
+    </a>
+  </div>
+
+  <!-- Article Header Bento Card -->
+  <header class="bento-card p-6 sm:p-8 animate-fade-up">
+    <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
+      <span
+        class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-0.5 font-medium text-[var(--text-primary)]"
+      >
+        {entry.data.category}
+      </span>
+      <span class="opacity-40">/</span>
+      <time datetime={entry.data.pubDate.toISOString()} class="tabular-nums">
+        发布于 {formatDate(entry.data.pubDate)}
+      </time>
+      {entry.data.updatedDate && (
+        <>
+          <span class="opacity-40">·</span>
+          <time datetime={entry.data.updatedDate.toISOString()} class="tabular-nums">
+            更新于 {formatDate(entry.data.updatedDate)}
+          </time>
+        </>
+      )}
+      <span class="opacity-40">·</span>
+      <span class="tabular-nums">{wordCount} 字</span>
+      <span class="opacity-40">·</span>
+      <span class="tabular-nums">约 {readingTime} 分钟阅读</span>
+    </div>
+
+    <h1 class="mt-4 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl sm:leading-tight">
+      {entry.data.title}
+    </h1>
+
+    {entry.data.description && (
+      <p class="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
+        {entry.data.description}
+      </p>
+    )}
+
+    {entry.data.tags.length > 0 && (
+      <div class="mt-5 flex flex-wrap gap-2">
+        {entry.data.tags.map((tag) => (
+          <a
+            href={`/tags/${encodeURIComponent(tag)}`}
+            class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            #{tag}
+          </a>
+        ))}
+      </div>
+    )}
+  </header>
+
+  <!-- Main Content + Sticky TOC -->
+  <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_240px]">
+    <!-- Prose Container -->
+    <div class="min-w-0">
+      <article
+        id="article-prose"
+        class="bento-card p-6 sm:p-9 prose-geek prose max-w-none dark:prose-invert"
+      >
+        <Content />
+      </article>
+
+      <!-- Copyright & Permalink Card -->
+      <div class="bento-card mt-6 p-5 sm:p-6">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="space-y-1 text-xs text-[var(--text-secondary)]">
+            <div class="font-medium text-[var(--text-primary)]">
+              本文作者：{SITE.author} ({SITE.handle})
+            </div>
+            <div class="font-mono text-[11px] text-[var(--text-muted)] break-all">
+              本文链接：{permalink}
+            </div>
+            <div class="text-[11px] text-[var(--text-muted)]">
+              版权声明：本博客所有文章除特别声明外，均采用
+              <a
+                href={SITE.license.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[var(--accent)] hover:underline"
+              >
+                {SITE.license.name}
+              </a>
+              许可协议，转载请注明出处。
+            </div>
+          </div>
+
+          <button
+            type="button"
+            data-copy-link={permalink}
+            class="shrink-0 self-start sm:self-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 font-mono text-xs text-[var(--text-primary)] transition-all hover:border-[var(--border-strong)] cursor-pointer"
+          >
+            复制文章链接
+          </button>
+        </div>
+      </div>
+
+      <!-- Prev / Next Navigation -->
+      {(prevPost || nextPost) && (
+        <nav aria-label="文章翻页" class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {prevPost ? (
+            <a
+              href={`/posts/${prevPost.slug}`}
+              class="bento-card bento-interactive group flex flex-col justify-between p-5"
+            >
+              <span class="font-mono text-[11px] text-[var(--text-muted)]">← 上一篇</span>
+              <span class="mt-2 font-semibold text-sm text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                {prevPost.entry.data.title}
+              </span>
+            </a>
+          ) : (
+            <div />
+          )}
+
+          {nextPost && (
+            <a
+              href={`/posts/${nextPost.slug}`}
+              class="bento-card bento-interactive group flex flex-col justify-between p-5 sm:text-right"
+            >
+              <span class="font-mono text-[11px] text-[var(--text-muted)]">下一篇 →</span>
+              <span class="mt-2 font-semibold text-sm text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                {nextPost.entry.data.title}
+              </span>
+            </a>
+          )}
+        </nav>
+      )}
+
+      <!-- Optional Giscus Comments -->
+      {SITE.giscus.enabled && SITE.giscus.repoId && (
+        <div class="bento-card mt-6 p-6">
+          <div class="mb-4 font-mono text-xs text-[var(--text-muted)]">COMMENTS · 评论交流</div>
+          <div
+            id="giscus-mount"
+            data-repo={SITE.giscus.repo}
+            data-repo-id={SITE.giscus.repoId}
+            data-category={SITE.giscus.category}
+            data-category-id={SITE.giscus.categoryId}
+          ></div>
+        </div>
+      )}
+    </div>
+
+    <!-- Sticky TOC -->
+    <TableOfContents headings={headings} />
+  </div>
+
+  <!-- Minimal Image Lightbox -->
+  <div
+    id="img-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm cursor-zoom-out"
+  >
+    <img
+      id="img-lightbox-target"
+      src=""
+      alt=""
+      class="max-h-[90vh] max-w-[92vw] rounded-xl object-contain shadow-2xl"
+    />
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    let scrollHandler = null;
+    let headingObserver = null;
+
+    function initArticleEnhancements() {
+      const prose = document.getElementById('article-prose');
+      if (!prose) return;
+
+      // 1. Enhance Shiki code blocks with header bar + language label + copy button
+      prose.querySelectorAll('pre.astro-code').forEach((pre) => {
+        if (pre.parentElement?.classList.contains('code-wrapper')) return;
+        const lang = pre.getAttribute('data-language') || 'text';
+        const wrapper = document.createElement('div');
+        wrapper.className = 'code-wrapper not-prose';
+
+        const header = document.createElement('div');
+        header.className = 'code-header';
+
+        const left = document.createElement('div');
+        left.className = 'flex items-center gap-2';
+        left.innerHTML = `<span class="flex gap-1.5" aria-hidden="true"><span class="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span><span class="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span><span class="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span></span><span class="uppercase tracking-wider">${lang}</span>`;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'Copy';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText || '';
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.dataset.copied = 'true';
+            btn.textContent = 'Copied ✓';
+            setTimeout(() => {
+              btn.dataset.copied = 'false';
+              btn.textContent = 'Copy';
+            }, 1800);
+          } catch {
+            btn.textContent = 'Failed';
+          }
+        });
+
+        header.appendChild(left);
+        header.appendChild(btn);
+
+        pre.parentNode?.insertBefore(wrapper, pre);
+        wrapper.appendChild(header);
+        wrapper.appendChild(pre);
+      });
+
+      // 2. Copy Permalink Button
+      document.querySelectorAll('[data-copy-link]').forEach((btn) => {
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', async () => {
+          const url = btn.getAttribute('data-copy-link') || window.location.href;
+          try {
+            await navigator.clipboard.writeText(url);
+            const old = btn.textContent;
+            btn.textContent = '已复制链接 ✓';
+            setTimeout(() => {
+              btn.textContent = old;
+            }, 1800);
+          } catch {}
+        });
+      });
+
+      // 3. Reading Progress Bar & TOC Percent
+      const progressBar = document.getElementById('reading-progress-bar');
+      const tocPercent = document.getElementById('toc-progress');
+      if (scrollHandler) {
+        window.removeEventListener('scroll', scrollHandler);
+      }
+      scrollHandler = () => {
+        const docEl = document.documentElement;
+        const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100)));
+        if (progressBar) progressBar.style.width = `${pct}%`;
+        if (tocPercent) tocPercent.textContent = `${pct}%`;
+      };
+      window.addEventListener('scroll', scrollHandler, { passive: true });
+      scrollHandler();
+
+      // 4. TOC Active Heading Highlight
+      const tocLinks = Array.from(document.querySelectorAll('[data-toc-link]'));
+      if (headingObserver) headingObserver.disconnect();
+      if (tocLinks.length > 0) {
+        const headingEls = tocLinks
+          .map((link) => document.getElementById(link.getAttribute('data-toc-link') || ''))
+          .filter(Boolean);
+
+        const setActive = (id) => {
+          tocLinks.forEach((link) => {
+            const active = link.getAttribute('data-toc-link') === id;
+            link.style.borderLeftColor = active ? 'var(--accent)' : 'transparent';
+            link.style.color = active ? 'var(--accent)' : 'var(--text-muted)';
+          });
+        };
+
+        headingObserver = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((e) => e.isIntersecting);
+            if (visible?.target?.id) {
+              setActive(visible.target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -68% 0px', threshold: 0.1 }
+        );
+        headingEls.forEach((el) => headingObserver.observe(el));
+      }
+
+      // 5. Image Lightbox
+      const lightbox = document.getElementById('img-lightbox');
+      const lightboxImg = document.getElementById('img-lightbox-target');
+      if (lightbox && lightboxImg) {
+        prose.querySelectorAll('img').forEach((img) => {
+          if (img.dataset.zoomBound) return;
+          img.dataset.zoomBound = '1';
+          img.addEventListener('click', () => {
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt || '';
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+          });
+        });
+        if (!lightbox.dataset.bound) {
+          lightbox.dataset.bound = '1';
+          lightbox.addEventListener('click', () => {
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+          });
+        }
+      }
+
+      // 6. Optional Giscus Loader
+      const giscusMount = document.getElementById('giscus-mount');
+      if (giscusMount && !giscusMount.dataset.loaded) {
+        giscusMount.dataset.loaded = '1';
+        const s = document.createElement('script');
+        s.src = 'https://giscus.app/client.js';
+        s.async = true;
+        s.crossOrigin = 'anonymous';
+        s.setAttribute('data-repo', giscusMount.dataset.repo || '');
+        s.setAttribute('data-repo-id', giscusMount.dataset.repoId || '');
+        s.setAttribute('data-category', giscusMount.dataset.category || '');
+        s.setAttribute('data-category-id', giscusMount.dataset.categoryId || '');
+        s.setAttribute('data-mapping', 'pathname');
+        s.setAttribute('data-reactions-enabled', '1');
+        s.setAttribute('data-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        s.setAttribute('data-lang', 'zh-CN');
+        giscusMount.appendChild(s);
+      }
+    }
+
+    initArticleEnhancements();
+    document.addEventListener('astro:page-load', initArticleEnhancements);
+    document.addEventListener('astro:before-swap', () => {
+      if (scrollHandler) {
+        window.removeEventListener('scroll', scrollHandler);
+        scrollHandler = null;
+      }
+      if (headingObserver) {
+        headingObserver.disconnect();
+        headingObserver = null;
+      }
+    });
+  })();
+</script>

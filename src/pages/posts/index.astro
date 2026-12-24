@@ -1,0 +1,201 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getAllPosts, getCategoryStats, getTagStats, formatDate } from '@/utils/posts';
+
+const posts = await getAllPosts();
+const categories = getCategoryStats(posts);
+const tags = getTagStats(posts);
+---
+
+<BaseLayout title="文章" description="全部技术笔记、工程思考与日常随笔。">
+  <section class="animate-fade-up">
+    <!-- Page Header -->
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+          Writing · {posts.length} Articles
+        </div>
+        <h1 class="mt-1.5 text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+          全部文章
+        </h1>
+        <p class="mt-2 text-sm text-[var(--text-secondary)]">
+          按分类筛选或即时关键词检索，所有文章均由纯 Markdown 驱动。
+        </p>
+      </div>
+
+      <!-- Quick inline filter input -->
+      <div class="relative w-full sm:w-64">
+        <svg
+          class="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          id="posts-filter-input"
+          type="text"
+          placeholder="筛选标题或标签…"
+          class="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-2 pr-3 pl-9 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+        />
+      </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="mt-6 flex flex-wrap items-center gap-2" role="tablist" aria-label="文章分类筛选">
+      <button
+        type="button"
+        data-cat-filter="ALL"
+        class="cat-pill rounded-xl border border-[var(--text-primary)] bg-[var(--text-primary)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--bg-surface)] transition-all cursor-pointer"
+      >
+        全部 ({posts.length})
+      </button>
+      {categories.map((cat) => (
+        <button
+          type="button"
+          data-cat-filter={cat.name}
+          class="cat-pill rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--text-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
+        >
+          {cat.name} ({cat.count})
+        </button>
+      ))}
+    </div>
+
+    <!-- Posts Grid -->
+    <div id="posts-list" class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+      {posts.map((post) => (
+        <article
+          data-post-card
+          data-category={post.entry.data.category}
+          data-search={`${post.entry.data.title} ${post.excerpt} ${post.entry.data.category} ${post.entry.data.tags.join(' ')}`.toLowerCase()}
+          class="bento-card bento-interactive group flex flex-col justify-between p-5 sm:p-6"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-[var(--text-muted)]">
+              <div class="flex items-center gap-2">
+                <span class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[var(--text-secondary)]">
+                  {post.entry.data.category}
+                </span>
+                {post.entry.data.featured && (
+                  <span class="rounded-md bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-medium text-[var(--accent)]">
+                    PINNED
+                  </span>
+                )}
+              </div>
+              <div class="tabular-nums">
+                {formatDate(post.entry.data.pubDate)} · {post.readingTime} min
+              </div>
+            </div>
+
+            <h2 class="mt-3 text-lg font-semibold tracking-tight text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
+              <a href={`/posts/${post.slug}`} class="after:absolute after:inset-0">
+                {post.entry.data.title}
+              </a>
+            </h2>
+
+            <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              {post.excerpt}
+            </p>
+          </div>
+
+          <div class="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3">
+            <div class="relative z-10 flex flex-wrap gap-1.5">
+              {post.entry.data.tags.map((tag) => (
+                <a
+                  href={`/tags/${encodeURIComponent(tag)}`}
+                  class="rounded-md px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                >
+                  #{tag}
+                </a>
+              ))}
+            </div>
+            <span class="font-mono text-xs text-[var(--text-muted)] group-hover:text-[var(--accent)]">
+              {post.wordCount} 字 →
+            </span>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div
+      id="posts-empty"
+      class="mt-8 hidden rounded-2xl border border-dashed border-[var(--border-strong)] p-12 text-center text-sm text-[var(--text-muted)]"
+    >
+      没有匹配的文章，试试更换筛选条件。
+    </div>
+
+    <!-- Bottom Tag Quick Bar -->
+    {tags.length > 0 && (
+      <div class="bento-card mt-10 p-5 sm:p-6">
+        <div class="flex items-center justify-between font-mono text-xs text-[var(--text-muted)]">
+          <span>TAGS · 热门标签</span>
+          <a href="/tags" class="hover:text-[var(--accent)] transition-colors">全部标签 →</a>
+        </div>
+        <div class="mt-3.5 flex flex-wrap gap-2">
+          {tags.map((t) => (
+            <a
+              href={`/tags/${encodeURIComponent(t.name)}`}
+              class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            >
+              <span>#{t.name}</span>
+              <span class="text-[10px] opacity-60">{t.count}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    function initPostFilter() {
+      const pills = Array.from(document.querySelectorAll('.cat-pill'));
+      const cards = Array.from(document.querySelectorAll('[data-post-card]'));
+      const input = document.getElementById('posts-filter-input');
+      const empty = document.getElementById('posts-empty');
+      if (!pills.length || !cards.length) return;
+
+      let activeCat = 'ALL';
+
+      function apply() {
+        const q = (input?.value || '').trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((card) => {
+          const catOk = activeCat === 'ALL' || card.dataset.category === activeCat;
+          const qOk = !q || (card.dataset.search || '').includes(q);
+          const show = catOk && qOk;
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        if (empty) empty.classList.toggle('hidden', visible > 0);
+      }
+
+      pills.forEach((pill) => {
+        if (pill.dataset.bound) return;
+        pill.dataset.bound = '1';
+        pill.addEventListener('click', () => {
+          activeCat = pill.dataset.catFilter || 'ALL';
+          pills.forEach((p) => {
+            const selected = p === pill;
+            p.className = selected
+              ? 'cat-pill rounded-xl border border-[var(--text-primary)] bg-[var(--text-primary)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--bg-surface)] transition-all cursor-pointer'
+              : 'cat-pill rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--text-secondary)] transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer';
+          });
+          apply();
+        });
+      });
+
+      if (input && !input.dataset.bound) {
+        input.dataset.bound = '1';
+        input.addEventListener('input', apply);
+      }
+    }
+
+    initPostFilter();
+    document.addEventListener('astro:page-load', initPostFilter);
+  })();
+</script>

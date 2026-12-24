@@ -1,0 +1,78 @@
+---
+import { formatDate, type PostMeta } from '@/utils/posts';
+
+interface Props {
+  post: PostMeta;
+  featuredStyle?: boolean;
+}
+
+const { post, featuredStyle = false } = Astro.props;
+const { entry, slug, readingTime, wordCount, excerpt } = post;
+---
+
+<article
+  class:list={[
+    'bento-card bento-interactive group flex flex-col justify-between p-5 sm:p-6',
+    featuredStyle && 'md:col-span-2',
+  ]}
+>
+  <div>
+    <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[var(--text-muted)]">
+      <div class="flex items-center gap-2">
+        <span
+          class="inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
+        >
+          {entry.data.category}
+        </span>
+        {entry.data.featured && (
+          <span
+            class="inline-flex items-center gap-1 rounded-md bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-medium text-[var(--accent)]"
+          >
+            PINNED
+          </span>
+        )}
+      </div>
+      <div class="flex items-center gap-2 tabular-nums">
+        <time datetime={entry.data.pubDate.toISOString()}>
+          {formatDate(entry.data.pubDate)}
+        </time>
+        <span class="opacity-40">·</span>
+        <span>{readingTime} min</span>
+      </div>
+    </div>
+
+    <h3
+      class:list={[
+        'mt-3 font-semibold tracking-tight text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]',
+        featuredStyle ? 'text-xl sm:text-2xl' : 'text-lg',
+      ]}
+    >
+      <a href={`/posts/${slug}`} class="after:absolute after:inset-0">
+        {entry.data.title}
+      </a>
+    </h3>
+
+    <p class="mt-2.5 line-clamp-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+      {excerpt}
+    </p>
+  </div>
+
+  <div class="mt-5 flex items-center justify-between gap-3 pt-3 border-t border-[var(--border-subtle)]">
+    <div class="relative z-10 flex flex-wrap items-center gap-1.5">
+      {entry.data.tags.slice(0, 3).map((tag) => (
+        <a
+          href={`/tags/${encodeURIComponent(tag)}`}
+          class="rounded-md px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+        >
+          #{tag}
+        </a>
+      ))}
+    </div>
+    <span
+      class="inline-flex items-center gap-1 font-mono text-xs text-[var(--text-muted)] transition-all group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
+    >
+      <span class="hidden sm:inline tabular-nums">{wordCount} 字</span>
+      <span>→</span>
+    </span>
+  </div>
+</article>

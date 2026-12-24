@@ -1,0 +1,122 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '@/styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import { SITE } from '@/config/site';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import CommandPalette from '@/components/CommandPalette.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  includeKatex?: boolean;
+}
+
+const {
+  title,
+  description = SITE.description,
+  image = SITE.avatar,
+  type = 'website',
+  includeKatex = false,
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} — ${SITE.author}`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || SITE.url);
+const ogImageURL = new URL(image, Astro.site || SITE.url);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" href={SITE.favicon} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {includeKatex && (
+      <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+        crossorigin="anonymous"
+      />
+    )}
+
+    <ClientRouter />
+
+    <!-- Zero-FOUC Theme Initialization -->
+    <script is:inline>
+      (function () {
+        function getTheme() {
+          const saved = localStorage.getItem('ly-theme');
+          if (saved === 'dark' || saved === 'light') return saved;
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        function applyTheme(doc = document) {
+          const theme = getTheme();
+          doc.documentElement.classList.toggle('dark', theme === 'dark');
+          doc.documentElement.style.colorScheme = theme;
+        }
+        applyTheme();
+        document.addEventListener('astro:before-swap', (e) => {
+          applyTheme(e.newDocument);
+        });
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col antialiased selection:bg-blue-500/15">
+    <!-- Subtle top ambient glow -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-64 overflow-hidden"
+    >
+      <div
+        class="mx-auto h-full max-w-4xl bg-gradient-to-b from-blue-500/[0.06] via-sky-500/[0.02] to-transparent blur-3xl dark:from-blue-400/[0.09] dark:via-sky-400/[0.03]"
+      ></div>
+    </div>
+
+    <Header />
+
+    <main class="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-20 sm:px-6 sm:pt-10">
+      <slot />
+    </main>
+
+    <Footer />
+    <CommandPalette />
+
+    <!-- Bento Card Cursor Spotlight -->
+    <script is:inline>
+      (function () {
+        if (window.__lySpotlightBound) return;
+        window.__lySpotlightBound = true;
+        document.addEventListener(
+          'pointermove',
+          (e) => {
+            const card = e.target instanceof Element ? e.target.closest('.bento-card') : null;
+            if (!card) return;
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+          },
+          { passive: true }
+        );
+      })();
+    </script>
+  </body>
+</html>
